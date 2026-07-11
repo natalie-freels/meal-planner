@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal Prep Planner</title>
+<meta name="description" content="Tell us how your week works, add the meals your family loves, and get a calendar, prep plan, and grocery list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="brand" id="nav-home">
+    <svg class="brand-pot" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M12 3.2c-.5 0-.9.4-.9.9v1h1.8v-1c0-.5-.4-.9-.9-.9z"/>
+      <rect x="4.5" y="6" width="15" height="2" rx="1"/>
+      <path d="M1.5 9.5h3V12l-2.2 1.3a.9.9 0 0 1-.8-1.6V9.5zm21 0h-3V12l2.2 1.3a.9.9 0 0 0 .8-1.6V9.5z"/>
+      <path d="M5.5 9.5h13v6.6a3.4 3.4 0 0 1-3.4 3.4H8.9a3.4 3.4 0 0 1-3.4-3.4V9.5z"/>
+    </svg>
+    Meal Prep Planner
+  </button>
+  <div class="session-note" id="session-note"></div>
+</header>
+
+<main>
+  <!-- 1. Home -->
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <h1>A calm plan for <span class="accent">every meal</span></h1>
+      <p class="lede">Tell us how your week works, add the meals your family loves, and get a calendar, prep plan, and grocery list.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><strong>Describe your week</strong><span>How many meals, which days are fixed, where leftovers fit.</span></div>
+        <div class="step"><span class="num">2</span><strong>Add your meals</strong><span>Paste a link or type a recipe in. We tidy it into a card.</span></div>
+        <div class="step"><span class="num">3</span><strong>Get your plan</strong><span>A calendar, a prep plan, and a grocery list you can print.</span></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btn-auth">Log in / Sign up</button>
+        <button class="btn btn-secondary" id="btn-guest">Continue as guest</button>
+      </div>
+      <div class="guest-note" id="guest-note" hidden>As a guest, your plans stay on this device. You can create an account later to keep them.</div>
+    </div>
+  </section>
+
+  <!-- 2. Choose what to prep -->
+  <section class="screen" id="screen-choose">
+    <h2>What would you like to plan?</h2>
+    <p class="muted">Pick one or more. You will set up each one in turn.</p>
+    <div class="meal-cards" id="meal-cards"></div>
+    <button class="btn btn-primary" id="btn-choose-continue" disabled>Continue</button>
+  </section>
+
+  <!-- 3. Describe your week -->
+  <section class="screen" id="screen-week">
+    <div class="progress" id="week-progress"></div>
+    <h2 id="week-question"></h2>
+    <div class="panel" id="week-input-panel">
+      <div class="field">
+        <textarea id="week-text" placeholder=""></textarea>
+      </div>
+      <p class="muted">Or answer quickly instead of writing:</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="chip-count">How many per week</label>
+          <input type="number" id="chip-count" min="1" max="7" placeholder="5">
+        </div>
+        <div class="field">
+          <label for="chip-prep">Prep style</label>
+          <select id="chip-prep">
+            <option value="">No preference</option>
+            <option value="ahead">Prep ahead</option>
+            <option value="day_of">Cook day of</option>
+            <option value="mixed">A mix</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="chip-leftovers">Leftovers</label>
+          <select id="chip-leftovers">
+            <option value="">Not sure</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Any fixed weekly rules</label>
+        <div class="field-row">
+          <select id="chip-rule-day" style="max-width:9rem">
+            <option value="">Day</option>
+            <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+            <option>Wednesday</option><option>Thursday</option><option>Friday</option>
+            <option>Saturday</option>
+          </select>
+          <input type="text" id="chip-rule-text" placeholder="always fish, eat out, pizza night">
+          <button class="btn btn-ghost btn-small" id="chip-rule-add" type="button">Add</button>
+        </div>
+        <div class="chips" id="chip-rules"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-week-submit">Plan my meals</button>
+    </div>
+
+    <div class="panel hidden" id="week-card-panel">
+      <h3>Your week card</h3>
+      <p class="mock-note hidden" id="week-mock-note">The AI reader is not connected in this preview, so this is a rough guess from keywords. Once the app is live it will read your words properly. Please check every field.</p>
+      <p class="week-summary" id="week-summary"></p>
+      <p class="muted">Change anything that is off, then confirm.</p>
+      <div id="week-card-fields"></div>
+      <div class="actions-bar">
+        <button class="btn btn-primary" id="btn-week-confirm">Looks right</button>
+        <button class="btn btn-ghost" id="btn-week-redo">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Add your meals -->
+  <section class="screen" id="screen-meals">
+    <div class="progress" id="meals-progress"></div>
+    <h2 id="meals-title"></h2>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" id="tab-link" role="tab" aria-selected="true">Paste a link</button>
+        <button class="tab" id="tab-type" role="tab" aria-selected="false">Type it in</button>
+      </div>
+      <div id="pane-link">
+        <div class="field">
+          <label for="meal-url">Recipe link</label>
+          <input type="url" id="meal-url" placeholder="https://...">
+        </div>
+      </div>
+      <div id="pane-type" class="hidden">
+        <div class="field">
+          <label for="meal-text">Your recipe</label>
+          <textarea id="meal-text" placeholder="Taco night&#10;Ingredients: 1 lb ground beef, tortillas, cheese, lettuce, salsa&#10;Serves 4"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-meal-extract">Make a recipe card</button>
+    </div>
+
+    <div class="panel hidden" id="meal-review-panel">
+      <h3>Check this card</h3>
+      <div id="meal-review-fields"></div>
+      <div class="actions-bar">
+        <button class="btn btn-primary" id="btn-meal-save">Save to my meals</button>
+        <button class="btn btn-ghost" id="btn-meal-discard">Discard</button>
+      </div>
+    </div>
+
+    <div id="library-section">
+      <h3 id="library-title"></h3>
+      <div class="field-row">
+        <div class="field"><input type="text" id="library-search" placeholder="Search your meals"></div>
+      </div>
+      <div class="chips" id="library-tags"></div>
+      <div class="library-grid" id="library-grid"></div>
+    </div>
+    <div class="actions-bar">
+      <button class="btn btn-primary" id="btn-meals-continue">Continue</button>
+    </div>
+  </section>
+
+  <!-- 5. Build the plan -->
+  <section class="screen" id="screen-plan">
+    <h2>Your week, drafted</h2>
+    <p class="muted" id="plan-week-label"></p>
+    <div class="tabs" id="plan-tabs" role="tablist"></div>
+    <div class="calendar" id="plan-calendar"></div>
+    <p class="muted no-print">Tap any day to change it by hand, or ask below.</p>
+
+    <div class="panel no-print" id="plan-chat-panel">
+      <div class="chat-log" id="chat-log"></div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Swap Tuesday, we just had tacos" autocomplete="off">
+        <button class="btn btn-secondary" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="actions-bar no-print">
+      <button class="btn btn-primary" id="btn-lock">Lock it in</button>
+      <button class="btn btn-ghost" id="btn-redraft">Redraft</button>
+    </div>
+
+    <div id="plan-output" class="hidden">
+      <div id="print-area">
+        <div class="panel"><h2>Meal calendar</h2><div id="out-calendar"></div></div>
+        <div class="panel"><h2>Prep plan</h2><ul class="prep-list" id="out-prep"></ul></div>
+        <div class="panel"><h2>Grocery list</h2><div id="out-grocery"></div></div>
+      </div>
+      <div class="actions-bar no-print">
+        <button class="btn btn-primary" id="btn-export-csv">Download spreadsheet</button>
+        <button class="btn btn-secondary" id="btn-print">Print</button>
+        <button class="btn btn-ghost" id="btn-new-week">Plan another week</button>
+      </div>
+      <p class="muted no-print" id="save-account-nudge"></p>
+    </div>
+  </section>
+</main>
+
+<!-- Auth modal -->
+<div class="modal-backdrop hidden" id="auth-modal">
+  <div class="modal">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="auth-tab-login" aria-selected="true">Log in</button>
+      <button class="tab" id="auth-tab-signup" aria-selected="false">Sign up</button>
+    </div>
+    <form id="auth-form">
+      <div class="field">
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" required minlength="8" autocomplete="current-password">
+      </div>
+      <p class="muted hidden" id="auth-import-note">Anything you saved as a guest on this device will move into your account.</p>
+      <p class="muted" id="auth-error" style="color:#B4364F"></p>
+      <div class="actions-bar">
+        <button class="btn btn-primary" type="submit" id="auth-submit">Log in</button>
+        <button class="btn btn-ghost" type="button" id="auth-cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
